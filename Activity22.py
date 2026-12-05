@@ -1,44 +1,106 @@
-# Multiple Dimensional List/Dictionary
+# CHARACTER LISTS (2 items each to match your template)
+tanya = ["Magic Lieutenant Colonel", "Explosive Formula"]
+visha = ["Loyal Adjutant", "Illusion Formula"]
 
-# THE SAGA OF TANYA THE EVIL
-tanya = ["Tanya Degurechaff", "Elinium Type 95", "Flight Magic", "Explosive Formula", "Optical Decoy"]
-visha = ["Viktoriya Serebryakov", "Flight Magic", "Illusion Formula", "Marksmanship", "Defensive Barrier"]
+luffy = ["Rubber Pirate Captain", "Gear Fifth"]
+zoro = ["Cursed Swordsman", "Three Sword Style"]
 
-# ONE_PIECE CHARACTER & SKILLS
-luffy = ["Monkey D. Luffy", "Gum-Gum Pistol", "Gear Second", "Gear Fourth, Gear Fifth"]
-zoro = ["Roronoa Zoro", "Three Sword Style", "Oni Giri", "Ashura", "King of Hell"]
+sora = ["Genius Gamer", "Cold Reading"]
+shiro = ["Genius Gamer", "Perfect Memory"]
 
-# NO GAME NO LIFE
-sora = ["Sora", "Cold Reading", "Bluffing", "Negotiation", "Game Theory"]
-shiro = ["Shiro", "Superhuman Intellect", "Chess Mastery", "Perfect Memory", "Probability Calculation"]
+asta = ["Anti-Magic Knight", "Demon Slayer Sword"]
+yuno = ["Wind Magic Prodigy", "Spirit of Zephyr"]
 
-# BLACK CLOVER CHARACTER & SKILLS
-Asta = ["Magic Knight of the Black Bulls", "Demon Slayer Sword", "Black Meteorite", "Black Divider", "Demon-Dweller Sword"]
-Yuno = ["Vice-captain of the Golden Dawn,", "Wind Magic", "Spirit of Zephyr", "Spirit of Sylph","Spirit of the Wind God"]
-
-
-# RECALLING VARIABLE NAMES
-Saga_Tanya = {"tanya": tanya, "visha": visha}
-OnePiece = {"Luffy": luffy, "Zoro": zoro}
-NoGameNoLife = {"Sora": sora, "Shiro": shiro}
-BlackClover = {"Asta": Asta, "Yuno": Yuno}
-
-# PUTTING CHARACTERS IN A LIST
-NarutoSeries = [Naruto, Sasuke]
-OnePiece = [Luffy, Zoro]
-Bleach = [Ichigo, Rukia]
-BlackClover = [Asta, Yuno]
-
-# ANIMES
-Anime = {
-    "NRT": NarutoSeries,
-    "OP": OnePiece,
-    "BL": Bleach,
-    "BC": BlackClover
+# ANIME DICTIONARIES
+saga_tanya = {
+    "Tanya": tanya,
+    "Visha": visha
 }
 
+one_piece = {
+    "Luffy": luffy,
+    "Zoro": zoro
+}
 
+no_game_no_life = {
+    "Sora": sora,
+    "Shiro": shiro
+}
 
-#Transvesal 
-for x, y in Anime.items():
-    print(x, y)
+black_clover = {
+    "Asta": asta,
+    "Yuno": yuno
+}
+
+# CATEGORIES
+isekai = {"Saga of Tanya the Evil": saga_tanya}
+shonen = {"One Piece": one_piece, "Black Clover": black_clover}
+strategy = {"No Game No Life": no_game_no_life}
+
+# MAIN DICTIONARY
+anime = {
+    "Isekai": isekai,
+    "Shonen": shonen,
+    "Strategy": strategy
+}
+
+# ==========================================
+# TRAVERSAL & OPERATIONS (Same structure as your example)
+# ==========================================
+
+print("=== 1. Going down one level at a time ===")
+print(anime["Shonen"]["One Piece"]["Luffy"][1])
+
+print()
+print("=== 2. Loop level 1: categories ===")
+
+for category in anime:
+    print(category)
+
+print()
+print("=== 3. Loop levels 1-2: categories and titles ===")
+
+for category, titles in anime.items():
+    print(category)
+    for title in titles:
+        print(" -", title)
+
+print()
+print("=== 4. Loop ALL levels ===")
+
+for category, titles in anime.items():
+    print(category)
+    for title, characters in titles.items():
+        print("  " + title)
+        for name, info in characters.items():
+            print("    " + name)
+            print("      Description:", info[0])
+            print("      Power:", info[1])
+
+print()
+print("=== 5. Count every character ===")
+
+count = 0
+
+for titles in anime.values():
+    for characters in titles.values():
+        for name in characters:
+            count = count + 1
+
+print("Total characters:", count)
+
+print()
+print("=== 6. Search for a character ===")
+
+search = "Asta"
+found = False
+
+for category, titles in anime.items():
+    for title, characters in titles.items():
+        if search in characters:
+            print(search, "is from", title, "(" + category + ")")
+            print("Power:", characters[search][1])
+            found = True
+
+if found == False:
+    print(search, "not found.")
